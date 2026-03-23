@@ -6,7 +6,16 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Python
+# Python (local tools only — not part of the portfolio)
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+generate_charts.py
+
+# Local notes and drafts (not for the public repo)
+BUILD_NOTES.md
+Portfolio_Notion.md
+*.local.md
+
+# Claude Code settings
+.claude/

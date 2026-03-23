@@ -10,10 +10,30 @@
 
 ## Dashboard Preview
 
-> *The dashboard includes KPI cards, fraud trend charts, device-type breakdowns, a top fraud transactions table, and interactive slicers for Location, Merchant Category, and Card Type.*
+> *Single-page fraud monitoring dashboard — KPI cards, trend line, donut chart, device breakdown, and drill-down transactions table, all cross-filterable.*
 
-<!-- Replace with your actual dashboard screenshot -->
-![Dashboard Preview](assets/dashboard_preview.png)
+### Home Page Thumbnails
+
+| Full Dashboard | KPI Summary | Fraud Trend |
+|:---:|:---:|:---:|
+| ![Overview](assets/dashboard_overview.png) | ![KPIs](assets/kpi_closeup.png) | ![Trend](assets/fraud_trend.png) |
+
+### Detail Page Screenshots
+
+![Full Dashboard](assets/dashboard_overview.png)
+*Complete view — all visuals in default state, no slicers applied*
+
+![KPI Cards](assets/kpi_closeup.png)
+*50K transactions monitored · 16,067 fraud cases · $1.6M exposure · 8,963 at-risk users*
+
+![Fraud Trend](assets/fraud_trend.png)
+*Monthly fraud vs non-fraud volume across Jan–Dec 2023*
+
+![Device Breakdown](assets/device_breakdown.png)
+*100% stacked column — fraud concentration by Mobile, Tablet, and Laptop*
+
+![Top Transactions](assets/top_transactions.png)
+*Highest-risk transactions sorted by Risk Score — ready for manual investigation*
 
 ---
 
@@ -43,9 +63,9 @@
 | **Unique Users** | 8,963 |
 | **Date Range** | Jan 2023 — Dec 2023 |
 
-This project delivers an **end-to-end fraud analytics dashboard** built with Power BI, designed to help business stakeholders quickly monitor fraud activity, identify high-risk dimensions, and prioritize transactions for manual investigation.
+Built a fraud monitoring dashboard in Power BI to help analysts quickly see where fraud is concentrated, which transactions need investigation first, and how patterns shift month over month.
 
-**Key discovery:** While most categorical features (device, location, card type) show similar fraud rates (~32%), two behavioral features — **Risk Score** and **Failed Transaction Count (7d)** — are the strongest fraud differentiators, making them critical inputs for any detection model.
+**Key finding:** Most categorical features (device, location, card type) show nearly identical fraud rates around 32%. The real signal comes from two behavioral columns — **Risk Score** and **Failed Transaction Count (7d)** — which separate fraud from non-fraud far more clearly than any demographic dimension.
 
 ---
 
@@ -134,9 +154,9 @@ The dataset contains **50,000 synthetic financial transactions** spanning the fu
 
 ## Key Findings & Insights
 
-### 1. Fraud Rate is Alarmingly High at 32%
+### 1. Overall Fraud Rate: 32%
 
-Out of 50,000 transactions, **16,067 (32.13%) are labeled as fraud**, totaling approximately **$1.6M in fraudulent value**. This rate is significantly higher than real-world benchmarks (typically <1%), reflecting the synthetic nature of the dataset designed for analytical training.
+Out of 50,000 transactions, **16,067 (32.13%) are labeled as fraud**, totaling approximately **$1.6M in fraudulent value**. This rate is far above real-world benchmarks (typically <1%) — expected for a synthetic dataset, but it makes fraud patterns much easier to study and visualize.
 
 ### 2. Risk Score is the Strongest Fraud Indicator
 
@@ -247,7 +267,7 @@ AVG Fraud Value = DIVIDE([Fraud Amount], [Fraud Transactions])
 |:--|:--|
 | **Power BI Desktop** | Dashboard development, data modeling, DAX measures |
 | **DAX** | Calculated measures for KPI cards and dynamic visuals |
-| **Python / Pandas** | Exploratory data analysis and data profiling |
+| **Power Query** | Data type validation and column formatting |
 | **Git / GitHub** | Version control and portfolio hosting |
 
 ---
@@ -261,7 +281,13 @@ fraud_transaction/
 ├── synthetic_fraud_dataset.csv      # Source dataset (50K transactions)
 ├── Fraud Dashboard.pbix             # Power BI dashboard file
 └── assets/
-    └── dashboard_preview.png        # Dashboard screenshot
+    ├── dashboard_overview.png       # Full dashboard screenshot
+    ├── kpi_closeup.png              # KPI cards row close-up
+    ├── fraud_trend.png              # Monthly fraud trend chart
+    ├── device_breakdown.png         # Device type breakdown chart
+    ├── top_transactions.png         # Top fraud transactions table
+    ├── workflow_diagram.png         # Project workflow overview
+    └── risk_score_analysis.png      # Fraud predictor comparison chart
 ```
 
 ---
@@ -270,7 +296,7 @@ fraud_transaction/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/fraud-transaction-dashboard.git
+   git clone https://github.com/hansenlawrence/fraud-transaction-dashboard.git
    ```
 
 2. **Open the dashboard**
@@ -287,7 +313,9 @@ fraud_transaction/
 
 ## Author
 
-**Hansen Lawrence**
+**Hansen Lawrence** — Data Analyst
+
+I build BI dashboards that translate raw transaction data into something a fraud analyst can actually act on. This project was a deep dive into Power BI's capability as a monitoring tool — no ML, just clean DAX and intentional visual design.
 
 [![Medium](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@hansenlawrence)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/hansenlawrence)
@@ -295,4 +323,4 @@ fraud_transaction/
 
 ---
 
-> If this project was useful or inspiring, feel free to leave a ⭐ on the repo. Thanks for visiting!
+*Found this useful? A ⭐ on the repo means a lot.*
